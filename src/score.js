@@ -63,7 +63,7 @@ function beat(bus,stage,index,t,battle,awakened){
  }
 }
 let clickTime=-1,strikeTime=-1,musicBus,fxBus,track=-1,beatNo=0,nextNote=0,loopId
-function trackId(){return lake?lake.track:harbour?harbour.s.city:river?river.s.stage:home||!g?(atChart?(portSave?.sea?.beacon?.n||0)%5:0):g.stage}
+function trackId(){return sail?sail.s.n%5:lake?lake.track:harbour?harbour.s.city:river?river.s.stage:home||!g?(atChart?(portSave?.sea?.beacon?.n||0)%5:0):g.stage}
 function syncMusic(){
  if(!ac)return
  const id=trackId(),now=ac.currentTime

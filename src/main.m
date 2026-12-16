@@ -23,7 +23,7 @@
     NSRect area = NSScreen.mainScreen.visibleFrame;
     NSRect frame = NSMakeRect(0,0,MIN(1380,area.size.width*.92),MIN(840,area.size.height*.89));
     self.window = [[NSWindow alloc] initWithContentRect:frame styleMask:NSWindowStyleMaskTitled|NSWindowStyleMaskClosable|NSWindowStyleMaskMiniaturizable|NSWindowStyleMaskResizable backing:NSBackingStoreBuffered defer:NO];
-    self.window.title = @"余潮  ·  白鹭计划";
+    self.window.title = @"余潮  ·  鲲游四海";
     self.window.releasedWhenClosed = NO;
     self.window.contentMinSize = NSMakeSize(900,640);
     self.window.backgroundColor = [NSColor colorWithRed:.97 green:.92 blue:.83 alpha:1];
@@ -74,7 +74,10 @@
 - (void)tour:(NSUInteger)i {
     NSArray *steps=@[
         @"opts.sound=false;act('chart');const box=document.querySelector('.waterways').getBoundingClientRect();if(box.width<320||box.height<150)throw Error('Chart bounds');chartState().net.samples",
-        @"act('helm');act('h_train');helm.m.episodes",
+        @"portSave.sea.expedition=Wild.create(2);act('sail');sail.s.ready=true;window.initialFlights=sail.m.n",
+        @"if(sail.m.n-initialFlights<10)throw Error('Flight training inactive');act('s_wing');act('s_radio');if(!$('testHP'))throw Error('Gauges missing');act('s_wing');act('s_mirror');act('s_drift');sail.m.n",
+        @"act('s_back');sail.s.n=5;Wild.stage(sail.s);sail.s.ready=true;Delta.use(sail.s.delta,Delta.cells[6]);Delta.use(sail.s.delta,Delta.cells[1]);sail.s.delta.boats.length",
+        @"if(sail.s.delta.boats.length!==3)throw Error('Shipping inactive');act('s_map');$('revealCut').click();if(!$('cutReport').textContent.includes('封锁成功'))throw Error('Separator mismatch');act('s_back');act('s_pause');act('s_chart');act('helm');act('h_train');helm.m.episodes",
         @"act('h_stop');act('h_run');helm.test.ports",
         @"act('chart');act('lake');lake.s.ready=true;lake.s.p.hp",
         @"lake.pause();act('leaveLake');act('town');harbour.s.city",
@@ -91,7 +94,7 @@
     [self.view evaluateJavaScript:steps[i] completionHandler:^(id result,NSError *error){
         NSLog(@"Tour %lu: %@ peak=%llu helpers=%d",i,error?:result,atomic_load(&peakBytes),atomic_load(&peakHelpers));
         if(error || (i==steps.count-1 && ![result isEqual:@11]))exit(1);
-        dispatch_after(dispatch_time(DISPATCH_TIME_NOW,(i==1?18000:1100)*NSEC_PER_MSEC),dispatch_get_main_queue(),^{[self tour:i+1];});
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW,(i==1||i==3?4200:i==4?16000:1100)*NSEC_PER_MSEC),dispatch_get_main_queue(),^{[self tour:i+1];});
     }];
 }
 - (void)webView:(WKWebView *)wv didFinishNavigation:(WKNavigation *)navigation {

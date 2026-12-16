@@ -1,0 +1,49 @@
+.sailing #wind{display:none}
+#expedition{position:relative;background:#123c45;color:#ffefd1;overflow:hidden}
+#bluewater{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+#airTop{position:absolute;top:23px;left:26px;right:26px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.seaGlass,#wildQuest,#specials button{background:linear-gradient(118deg,#081d26f0,#102f33d9);border:1px solid #f1d39580;box-shadow:0 4px 18px #001f2657,inset 0 0 0 3px #122b32;border-radius:9px}
+.vessel,.voyageKeys,.cargo8{display:flex;align-items:center;gap:10px;padding:10px 16px}
+.medal{width:47px;height:47px;color:#ffdc94;display:grid;place-items:center;border-radius:50%;border:1px solid #e2bf73;background:#943d28}
+.vessel b{font-size:17px}.vessel span{font:13px Georgia;letter-spacing:1px}
+.meter{height:7px;border-radius:5px;margin:4px 0;background:#001822;overflow:hidden;width:135px}
+.meter i{display:block;height:100%;background:#ffad66;transition:width .16s}.meter.charge i{background:#6be7d3}
+.voyageKeys{pointer-events:auto;gap:16px;padding:0 18px}.voyageKeys button{min-height:46px;font-size:14px}
+#wildQuest{font:700 clamp(15px,1.35vw,21px) var(--song);padding:15px 24px;color:#ffe6a4;letter-spacing:.05em;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:30px}
+.wingButton{position:absolute;left:26px;top:106px;display:block;text-align:left;padding:9px 16px}
+.wingButton b{font-size:16px}.wingButton span{color:#aaf9e8;margin-left:12px;font-size:13px}.wingButton small{color:#cdcfbb;font-size:12px}
+#specials{display:flex;gap:11px;position:absolute;right:28px;bottom:26px}
+#specials button{flex-direction:column;gap:0;width:87px;height:87px;border-radius:50%;border:1px solid #ffe4a0;color:#ffe7b2}
+#specials button:last-child{background:linear-gradient(145deg,#bf4f2c,#772a22);box-shadow:0 3px 15px #21070753,inset 0 0 0 3px #9d402d}
+#specials button:hover,.wingButton:hover{filter:brightness(1.25)}#specials button.dim{opacity:.62}
+#specials b{font-size:19px}#specials small{font-size:11px;color:#ffebcc}#specials kbd{font:600 12px -apple-system}
+#speak,#captainTips{position:absolute;pointer-events:none;color:#fff6d9;text-align:center;font-size:14px;font-weight:500;text-shadow:0 1px 4px #0a2128}
+#captainTips{bottom:32px;left:24px;border-radius:6px;padding:9px 17px;background:#04262cc9}
+#speak{bottom:22%;left:50%;transform:translateX(-50%);font:700 19px var(--song);padding:9px 30px;background:linear-gradient(90deg,transparent,#10252bcf 15%,#10252bcf 85%,transparent)}
+#speak:empty,#captainTips:empty{display:none}
+#sailDialog:not([hidden]){position:absolute;inset:0;display:grid;place-items:center;background:#08182482}
+.sPanel{background:var(--paper);border:1px solid #dfc68d;color:var(--ink);border-radius:14px;padding:0 25px 22px;width:min(540px,88vw);max-height:90vh;overflow:auto;box-shadow:0 20px 100px #0005}
+.sPanel:has(.map8){width:min(85vw,103vh)}
+.sPanel p{margin:6px 0 12px;line-height:1.65}
+.map8{background:url('@reach@') center/cover;cursor:crosshair}
+.map8 canvas{display:block;width:100%;height:auto;background:#00242755}
+.sPanel>button:not(.choice){background:#aa3924;color:ivory;padding:9px 20px;border-radius:6px}
+@media(max-width:1060px){#airTop{left:12px;right:12px;top:14px}.vessel{padding:6px 10px}.meter{width:112px}.wingButton{left:12px;top:90px}#wildQuest{padding:14px}.voyageKeys{padding:0 12px}.medal{width:41px;height:41px}}
+#wingMirror{width:100%;height:auto;background:#c69b56;display:block;border-radius:9px}
+.sPanel .mirrors{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.mirrors button{color:#fff4d4;background:#216260;padding:8px 15px;border-radius:6px}
+.sPanel:has(#wingMirror){width:min(650px,85vw,94vh)}
+.radio8{padding:18px 21px;margin:16px 0;color:#fff6dc;border-radius:10px;background:#10313b}
+.radio8 label{display:flex;gap:15px;align-items:center;margin:8px 0}
+.radio8 input{flex:1;accent-color:#ffb460;min-width:0}.radio8 #testCharge{accent-color:#5be6d9}
+.radio8 output{min-width:48px;text-align:right}
+.split8{border-radius:6px;overflow:hidden;height:14px;margin:24px 0 9px;background:#5be6d9}
+.split8 i{display:block;background:#ffad55;height:100%}
+.legend8{display:flex;justify-content:space-between;color:#ffbf77}
+.legend8 b+b{color:#87f2de}
+#cutTrial{position:relative;background:linear-gradient(140deg,#103741,#072431);border:1px solid #b49260;border-radius:9px;height:clamp(166px,28vh,235px)}
+#cutTrial svg{width:100%;height:100%}
+#cutTrial button{position:absolute;width:20%;height:21%;transform:translateY(-50%);justify-content:center;border-radius:6px;background:#204b50;border:1px solid #82d8c9;color:#fff9d7;font-weight:600}
+#cutTrial button[aria-pressed=true]{background:#772f24;border-color:#fda989}
+#cutTrial button:hover{filter:brightness(1.25)}
+#cutReport p{min-height:3.4em}

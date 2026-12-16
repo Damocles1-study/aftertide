@@ -2,7 +2,7 @@ const assert=require('node:assert/strict')
 module.exports=async({ev,call,snap,sleep,click})=>{
  const wait=async exp=>{for(let i=0;i<240;i++){if(await ev(exp))return;await sleep(100)}throw Error(exp)}
  await snap('starthelm')
- await click('helm')
+ await click('chart');await click('helm')
  await snap('helm')
  assert.equal(await ev("Object.keys(helm.m.table).length"),0)
  await click('h_run');await sleep(800);await click('h_pause')
@@ -13,7 +13,7 @@ module.exports=async({ev,call,snap,sleep,click})=>{
  await wait("helm.mode==='idle'")
  assert.equal(await ev("helm.test.ports"),5)
  await snap('learnt')
- await call('Page.reload');await sleep(600);await click('helm')
+ await call('Page.reload');await sleep(600);await click('chart');await click('helm')
  assert.equal(await ev("helm.m.episodes"),25100)
  await click('h_run');await click('h_speed');await sleep(900);await snap('sailing')
  await click('h_speed');await wait("helm.mode==='idle'")

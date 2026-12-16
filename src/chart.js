@@ -14,7 +14,7 @@ function chartData(){
  const pred=pics.map(x=>Beacon.see(s.net,x))
  const survey=s.known||s.done
  const caps=Beacon.apply(survey?l.depths:pred.map(a=>a.label),s.fix)
- const budget=l.budget+Number(s.flags[0])+Number(s.flags[1])
+ const budget=l.budget+Number(!!portSave.sea.pilotage)+Number(s.flags[0])+Number(s.flags[1])
  const mode=lens||l.mode
  const result=Beacon.solve(l.edges,caps,mode)
  return {s,l,pics,pred,survey,caps,budget,mode,result}
@@ -38,7 +38,7 @@ function flightLog(){
  return label('白鹭　/　本机离线学习')+line('已训练',s.net.samples+' 张')+line('常规测试集',Beacon.score(s.net)+' / 90')+line('逆光测试集',Beacon.score(s.net,6)+' / 90')+
  '<p>每枚灯标都是一幅 12 × 12 的合成灰度图。斜线表示封航，一横或两横表示可过的船数。白鹭只读像素。它的 16 个隐藏单元把图像转成三种判断的概率。每轮看 96 张，自航后用现场测深纠错。</p><p>两组各 90 张测试图固定不参与训练，准确率有时会下降。手动航图由玩家选闸，再用最大流规划。自主航行使用独立的试错策略，不读取灯标分类器或规划结果。</p>'+
  '<h3>近十二次试航</h3>'+(s.log.map(r=>line(Beacon.level(r.n).port+' · '+(r.win?'抵达':'折返'),'识对 '+r.hits+'/11　通行 '+r.value+'　修闸 '+r.fix.length)).join('')||'<small>尚未出航。</small>')+
- '<h3>四港协作</h3><p>救出一位同行者、取得一枚港口印记，各永久增加一块修闸木料。拾到一段记忆、赢下一场牌战，各让新关入场时多训练一轮。归航时结算。每关补给送入义仓，前五关每关还使湖上伤害提高 4%、新逐潮旅程初始潮力增加 8、新牌战首回合护盾增加 1。</p>'
+ '<h3>四港协作</h3><p>驾船完成首次救援可得一块修闸木料。救出一位同行者、取得一枚港口印记，各永久增加一块修闸木料。拾到一段记忆、赢下一场牌战，各让新关入场时多训练一轮。归航时结算。每关补给送入义仓，前五关每关还使湖上伤害提高 4%、新逐潮旅程初始潮力增加 8、新牌战首回合护盾增加 1。</p>'
 }
 function chartGuide(){
  return '<p>2089 年，海水淹没了岸上的通信站。你是闻砚，负责把四港重新连起来。手动护航可使用摄像头识灯和最大流推演。</p>'+
@@ -46,7 +46,7 @@ function chartGuide(){
  line('一　识灯','先训练识灯模型。斜线是断航，一横过一船，两横过两船。')+
  line('二　修闸','点水道上的数字花一块木料，容量加一。再点可撤销。第一关试着修通栖霞到潮亭。')+
  line('三　试航','把船送出去检验判断。遇到浅滩会折返，模型从测深记录里学习，不扣物资。')+
- choice('helm','白鹭自学','从随机按键开始，学习独立运送十六船物资。')+
+ choice('sail','扬帆出航','WASD 驾驶救援船，白鹭会在你身旁练习衔灯。')+choice('helm','船队推演','从随机按键开始，学习独立运送十六船物资。')+
  '<p>航图下方可去湖上救人、走访四港，或循着阿汐的记忆逐潮、查账。按 Esc 可从各处返回航图。</p>'
 }
 const points=[[60,205],[236,55],[236,205],[236,355],[535,55],[535,205],[535,355],[711,205]]
@@ -92,7 +92,7 @@ function camera(i,d=chartData()){
 function chartTop(){
  return '<div class="cTop">'+btn('titlePage',icon('waves',26)+'余潮','cBrand')+
  '<div class="cSteps">'+['雾渡','沉钟寺','白盐港','无面市','天衡台'].map((p,i)=>'<span class="'+(i===chartState().n%5?'here':i<chartState().n%5?'past':'')+'">'+p+'</span>').join('')+'</div>'+
- '<div class="tools">'+btn('helm','白鹭自学')+btn('flightLog',icon('book',17)+'航行志')+circle('chartGuide','eye','航行指南')+circle('settings','settings','偏好设置')+'</div></div>'
+ '<div class="tools">'+btn('sail','扬帆')+btn('helm','推演')+btn('flightLog',icon('book',17)+'航行志')+circle('chartGuide','eye','航行指南')+circle('settings','settings','偏好设置')+'</div></div>'
 }
 function chartViewMain(){
  const d=chartData(),{s,l,survey,mode,budget,result:r}=d
@@ -101,7 +101,7 @@ function chartViewMain(){
  const info=s.done?l.end:l.story
  const next=s.n===4?'进入远海':s.n%5===4?'下一轮季风':'前往'+Beacon.level(s.n+1).port
  const sub=[['lake','waves','湖上救援','救一人 · 木料 +1'],['town','boat','四港行舟','获一印 · 木料 +1'],['river','spark','拾取残忆','拾一忆 · 加训一轮'],[g&&g.phase!=='end'?'resume':'start','deck','追查旧账','赢一战 · 加训一轮']]
- const hint=survey&&!s.done?'已显示实测水深。按实测修闸，或进入白鹭自学。':!ready?'先训练识灯模型，让它认出水道上的灯标。':l.n===0&&!s.fix.length?'点栖霞与潮亭之间的数字，修通中间水道。':'点数字修闸，每处容量 +1。再点可撤回。'
+ const hint=survey&&!s.done?'已显示实测水深。按实测修闸，或进入船队推演。':!ready?'先训练识灯模型，让它认出水道上的灯标。':l.n===0&&!s.fix.length?'点栖霞与潮亭之间的数字，修通中间水道。':'点数字修闸，每处容量 +1。再点可撤回。'
  return `<section class="chartMain">
  ${chartTop()}
  <div class="chartStage"><div class="network">
@@ -119,7 +119,7 @@ function chartViewMain(){
  <small class="cKey">斜线封航，一横一船　·　点图做遮挡实验</small>
  <div class="cRepair"><b>修闸木料　${available} / ${budget}</b>${btn('undoFix','全部撤回','',!!s.fix.length&&!s.done)}</div>
  <div class="cHint" role="status">${notice||(s.done?'航线已记入航行志。':mode!==l.mode?'当前为对照观察。任务仍按「'+Beacon.modes[l.mode]+'」结算。':hint)}</div>
- <div class="cActions">${s.done?btn('advance',next+icon('right',18),'cLaunch'):btn('study','训练识灯')+btn('helm','白鹭自学','pilot')+btn('launch',icon('boat')+'手动试航','cLaunch')}</div>
+ <div class="cActions">${s.done?btn('advance',next+icon('right',18),'cLaunch'):btn('study','训练识灯')+btn('sail','扬帆出航','pilot')+btn('launch',icon('boat')+'手动试航','cLaunch')}</div>
  </aside></div>
  <div class="outings">${sub.map(([a,k,t,task],i)=>btn(a,icon(k,24)+'<span><b>'+t+'</b><small>'+(s.flags[i]?'已获得 · '+task.split(' · ')[1]:task)+'</small></span>'+icon('right',15))).join('')}</div></section>`
 }

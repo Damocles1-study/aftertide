@@ -100,6 +100,7 @@ function townStart(){
   if(k==='lakeTown'&&(s.sea.trip||s.activity||s.job))return toast('请先完成当前活动或工作')
   if(k==='leaveTown'||k==='lakeTown'){
    stoppage();cancelAnimationFrame(frameId);window.removeEventListener('resize',resize)
+   canvas.width=0;if(backdrop)backdrop.width=0
    harbour=null;document.body.classList.remove('inTown');closeModal();if(k==='lakeTown')startLake(true);else{draw();syncMusic()}return
   }
   if(k==='pauseTown')return pause()

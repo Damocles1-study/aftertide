@@ -22,6 +22,7 @@ async function main(){
  await call('Runtime.enable');await call('Page.navigate',{url:pathToFileURL(process.cwd()+'/余潮.app/Contents/Resources/game.html').href});await sleep(550)
  await snap('home');await snap('mobile',390,844)
  const click=k=>ev('document.querySelector(\'[data-a="'+k+'"]\').click()')
+ if(process.argv.includes("--sail")||process.argv.includes("--cruise")){await require("./sail-ui")({ev,call,snap,sleep,click});assert.equal(exceptions,0);return}
  if(process.argv.includes("--helm")){await require("./helm-ui")({ev,call,snap,sleep,click});assert.equal(exceptions,0);return}
  if(process.argv.includes("--film")){await require("./film")({ev,call,snap,sleep,click});assert.equal(exceptions,0);return}
  await click('chart')

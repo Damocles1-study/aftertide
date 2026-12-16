@@ -41,6 +41,7 @@ function startLake(fromPort=false){
  }
  function end(){
   cancelAnimationFrame(frameId);window.removeEventListener('resize',resize)
+  scene.querySelectorAll('canvas').forEach(surface=>surface.width=0)
   clear();persist();lake=null;document.body.classList.remove('onLake');closeModal()
  }
  function action(k){

@@ -43,8 +43,8 @@ function drawTop(){
 function front(){
  if(helm)return helmPage()
  if(atChart)return chartViewMain()
- return '<section class="home"><div class="front"><div class="calli" role="img" aria-label="余潮"><i>白<br>鹭</i></div><div class="english"><span></span>AFTERTIDE<span></span></div><p>当最后一座灯塔熄灭。</p>'+
- btn('helm',icon('boat',24)+'<b>'+(portSave?.sea?.beacon?.captain?.episodes?'继续自学':'唤醒白鹭')+'</b>'+icon('right',21),'start')+
+ return '<section class="home"><div class="front"><div class="calli" role="img" aria-label="余潮"><i>白<br>鹭</i></div><div class="english"><span></span>AFTERTIDE<span></span></div><p>潮水尽头，有人等你。</p>'+
+ btn('sail',icon('boat',24)+'<b>'+(portSave?.sea?.expedition?'继续扬帆':'扬帆救人')+'</b>'+icon('right',21),'start')+
  btn('chart','手动护航　·　四港行旅','manualLink')+
  '</div><footer><span class="diamond"></span>白鹭计划　/　2089　 ·　 离线航行</footer></section>'
 }
@@ -171,6 +171,8 @@ function draw(){
 }
 function act(action){
  let [k,x]=action.split(':'),i=Number(x||0),b=g?.b,phase=g?.phase,pos=b?.p,prior,stage
+ if(k==='sail'){if(!sail){sound();startSail()}return}
+ if(k.startsWith('s_')){sound();return sail?.action(k.slice(2),i)}
  if(k==='helm'||k.startsWith('h_')){sound();return helmAct(k,i)}
  if(helm&&['chart','titlePage'].includes(k)){helmStop();helm=null}
  if(k==='mask')return showModal(k,i)
@@ -257,7 +259,8 @@ document.addEventListener('click',e=>{
  if(target&&!target.disabled&&(!modal||veil.contains(target)))act(target.dataset.a)
 })
 document.addEventListener('keydown',e=>{
- if(e.target.matches('input')){if(e.key==='Escape')closeModal();return}
+ if(e.target.matches('input')){if(e.key==='Escape'){if(sail)sail.keydown(e);else closeModal()}return}
+ if(sail)return sail.keydown(e)
  if(lake)return lake.keydown(e)
  if(harbour)return harbour.keydown(e)
  if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&river){
@@ -266,7 +269,7 @@ document.addEventListener('keydown',e=>{
   if(key&&!modal){e.preventDefault();if(!e.repeat)river.setButton(e.code,key)}
   return
  }
- if(!river&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&home&&!modal&&e.code==='Enter'&&!e.repeat&&!e.target.closest('button')){e.preventDefault();act(helm?'h_help':atChart?'chartGuide':'helm');return}
+ if(!river&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&home&&!modal&&e.code==='Enter'&&!e.repeat&&!e.target.closest('button')){e.preventDefault();act(helm?'h_help':atChart?'chartGuide':'sail');return}
  if(e.repeat){if(e.key===' ')e.preventDefault();return}
  if(e.ctrlKey||e.metaKey||e.altKey)return
  let k=e.key.toLowerCase()
