@@ -1,0 +1,105 @@
+/* Panoramas share two compressed atlases. A clipped viewport always exposes
+   exactly one row, including on tall screens. */
+.stage-frame{flex:1;position:relative;min-height:280px;display:flex;flex-direction:column}
+.sky,.mural{position:absolute;inset:0;overflow:hidden;pointer-events:none;container-type:size}
+.vista{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100%,163cqh);height:max(100%,38cqw);background:var(--lake) center / 100% 100% no-repeat}
+.stage1 .vista,.stage2 .vista{background-image:url('@temple-salt@');background-size:100% 200%}
+.stage3 .vista,.stage4 .vista{background-image:url('@market-gate@');background-size:100% 200%}
+.stage1 .vista,.stage3 .vista{background-position:center top}
+.stage2 .vista,.stage4 .vista{background-position:center bottom}
+.painting{background:var(--paper);isolation:isolate}
+.painting:before{display:none}
+.mural{position:fixed;z-index:-1}
+.mural:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#faf0dd 2%,#fbf0ddf2 26%,#f9eedbc9 44%,#f9efda10 67%)}
+.mural .vista{width:max(100%,193cqh)}
+.stage4 .mural .vista{left:71%;width:max(122%,207cqh)}
+
+.mural:has(~.wide):after{background:#42272c55}
+.sky:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 27%,#fff3df16 51%,#fff2d534 74%,transparent 98%)}
+.stage4 .sky:after{background:linear-gradient(transparent 45%,#fff1d82b 80%,#001a282e)}
+.hud{background:linear-gradient(#fbf0ddf5,#f9edd6e3 55%,transparent)}
+.stage3 .hud,.stage4 .hud{color:#fff2da;background:linear-gradient(#1e1d26ed,#211c21ab 52%,transparent);text-shadow:0 1px 4px #161011}
+.stage3 .turn small,.stage4 .turn small,.hud .tag{color:#ffe1af}
+.hud .tag{background:#2c2620bf}
+.stage3 .intent,.stage4 .intent{background:#15181df0;box-shadow:0 0 0 1px #ffddb27a}
+.stage4 .them .track i,.stage3 .them .track i{background:#d75636}
+.stage4 .me .track i,.stage3 .me .track i{background:#409479}
+.stage4 .track,.stage3 .track{background:#241c22b0;border-color:#ffc97959}
+.stage4 .feed,.stage3 .feed{background:#211d22eb;color:#ffe9d0}
+.intent,.feed{z-index:3}
+.actor{filter:drop-shadow(0 2px 2px #ffedc9bc)}
+.slot.here:before,.slot:has(.enemy):before{content:'';pointer-events:none;position:absolute;width:140%;height:min(26vh,18vw);bottom:30%;background:radial-gradient(ellipse,#fff1d996,transparent 70%)}
+.actor.acting{background-image:none}
+.pose{position:absolute;inset:0;background-image:url('@poses@');background-size:400% 300%;background-repeat:no-repeat}
+.light,.weather{position:absolute;inset:0;overflow:hidden}
+.light{background:radial-gradient(ellipse 25% 35% at 50% 50%,#fff1d552,transparent);animation:glimmer 7s ease-in-out infinite alternate}
+.stage1 .light{background:radial-gradient(ellipse 30% 42% at 40% 14%,#daf6ff7a,transparent)}
+.stage3 .light{background:radial-gradient(ellipse at 10% 42%,#ff753752,transparent 24%),radial-gradient(ellipse at 85% 45%,#ff823c54,transparent 30%);animation-duration:3.1s}
+.stage4 .light{background:radial-gradient(ellipse 18% 42% at 50% 36%,#ff582270,transparent);animation-duration:3s}
+.eclipse .light{animation-duration:1.4s;background:radial-gradient(ellipse 30% 60% at 50% 35%,#fa3b0f9c,transparent),linear-gradient(transparent,#e744274f)}
+.eclipse .sky{filter:saturate(1.35)}
+@keyframes glimmer{from{opacity:.14}to{opacity:.94}}
+.weather i{position:absolute;left:var(--x);top:var(--y);height:var(--r);width:var(--r);background:#fff7df;border-radius:100%;animation:mist var(--d) linear var(--delay) infinite}
+.stage0 .weather i{height:1px;width:calc(var(--r)*9);top:calc(62% + var(--y)*.37)}
+.stage1 .weather i{top:-10px;background:white;box-shadow:0 0 4px white;animation-name:snow}
+.stage2 .weather i{left:102%;height:1.4px;width:calc(var(--r)*2);background:#ffe3a8;animation-name:salt;animation-duration:calc(var(--d)*.6)}
+.stage3 .weather i{background:#ffcc6b;box-shadow:0 0 6px 1px #ff794e;animation-name:cinder;top:88%}
+.stage4 .weather i{top:84%;height:calc(1.65*var(--r));background:#b9f1ff;box-shadow:0 0 4px #bddbed;animation-name:backwash;animation-duration:calc(.85*var(--d))}
+.eclipse .weather i{background:#ffbc75;box-shadow:0 0 7px #fc3d14}
+@keyframes snow{0%{opacity:0;transform:translate(0,0)}20%,80%{opacity:.92}50%{transform:translate(-2vw,52cqh)}100%{opacity:0;transform:translate(-8vw,103cqh)}}
+@keyframes mist{0%{opacity:0;transform:translateX(30px)}50%{opacity:.9}100%{opacity:0;transform:translateX(-70px)}}
+@keyframes salt{0%{transform:translate(0,0);opacity:0}10%,72%{opacity:.95}100%{transform:translate(-108vw,8vh);opacity:0}}
+@keyframes cinder{0%{transform:translate(0,0);opacity:0}34%{opacity:.98}65%{transform:translate(2vw,-43cqh);opacity:.72}100%{opacity:0;transform:translate(-1vw,-81cqh)}}
+@keyframes backwash{0%{opacity:0;transform:translateY(0)}30%{opacity:.9}100%{opacity:0;transform:translateY(-61cqh)}}
+#scene[inert] .weather i,#scene[inert] .light{animation-play-state:paused}
+.still .weather{display:none}.still .light{opacity:.2}
+.curtain{pointer-events:none;position:absolute;inset:0;z-index:2}
+.spectacle{position:absolute;inset:0;pointer-events:none;z-index:4;--jade:#17605a;--gold:#ffe29b;--ember:#cd4527}
+.spectacle>div{position:absolute}
+.jade{color:var(--jade)}.gold{color:var(--gold)}.ember{color:var(--ember)}
+.fleck{background:currentColor;width:13px;height:3px;border-radius:80% 0;box-shadow:0 0 4px #ffbe61}
+.sigil{aspect-ratio:1;border:3px double;border-radius:50%;box-shadow:inset 0 0 18px currentColor,0 0 14px currentColor}
+.sigil i,.sigil:before,.sigil:after{content:'';position:absolute;inset:14%;border:1px solid}
+.sigil:before{transform:rotate(45deg)}.sigil:after{border-radius:50%}
+.streak{height:4px;background:linear-gradient(90deg,transparent,currentColor,#fffce2);box-shadow:0 0 9px currentColor;clip-path:polygon(0 0,100% 30%,0 100%,77% 48%)}
+.comet{width:5px;height:135px;background:linear-gradient(transparent,#ff8940,white);box-shadow:0 0 16px #ff7b33}
+.popnum,.linked-name{white-space:nowrap;line-height:1.2}
+.popnum{font:800 clamp(18px,2.5vw,38px) Georgia,var(--song);text-shadow:0 0 7px #fff7dd,0 0 3px white,0 0 2px white}
+.loss{color:#a71a09}.protection,.gain{font-size:clamp(15px,1.7vw,26px);color:#115249}
+.linked-name{color:#ffe8ac;background:#2d1d14ec;padding:6px 20px;border:1px solid #fbc272;border-radius:30px;font:700 18px var(--song)}
+.mix{border:1px solid var(--line);border-radius:12px;padding:14px 17px}
+.mix .label{margin-bottom:7px}.fader{display:flex;align-items:center;gap:15px;min-height:38px}.fader input{flex:1;min-width:40px;accent-color:var(--red);cursor:pointer}.fader output{font-variant-numeric:tabular-nums;font-size:14px;width:42px;text-align:right}
+@media(max-width:1050px){
+ .mural:after{background:linear-gradient(90deg,#faf0dd 5%,#fbf0dded 38%,#f9eedbbd 59%,transparent 88%)}
+}
+@media(max-width:800px){
+ .mural:after{background:#f9ecd7df}.stage4 .mural .vista{left:50%}
+ .stage3 .weather i,.stage4 .weather i{width:2px;height:3px}
+ .weather i:nth-child(2n){display:none}
+ .linked-name{font-size:15px}
+ .stage1 .sky .vista{left:34%;width:max(132%,163cqh)}.stage2 .sky .vista{left:68%;width:max(136%,163cqh)}
+ .stage-frame .intent{max-width:99vw}
+}
+@media(max-height:620px) and (orientation:landscape){
+ .stage-frame{min-height:165px}.stage-frame .sky .vista{left:50%;height:110%}
+}
+
+/* Keep the eclipse circular and center the corona beneath the telegraph. */
+.stage4 .sky .vista{width:max(100%,200cqh);height:max(100%,50cqw);top:0;transform:translateX(-50%)}
+.stage4 .light{background-position:center}
+.slot.danger:not(.here) .tile:disabled,.slot.aim:not(.here) .tile:disabled{background:#983c30e8;color:#fff0da}
+.slot.danger .loot+.tile{outline:3px solid #b14228;outline-offset:1px;color:#643818!important}
+.lightning{filter:drop-shadow(0 0 4px #81daff) drop-shadow(0 0 10px #ddfaff)}
+.petal{width:9px;height:14px;border-radius:82% 0;background:#e87e73;box-shadow:0 0 5px #fffae7}
+.petal:nth-child(odd){background:#fcf4d1}
+.crest{filter:drop-shadow(0 0 4px #ffffe8)}
+.stage4 .sky .weather i:nth-child(3n){background:#ffb778}
+@media(min-aspect-ratio:21/10){
+ .stage4 .sky .vista{top:calc(40cqh - 19cqw)}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .stage4 .sky .vista{top:calc(45cqh - 18cqw)}
+}
+
+.curtain{pointer-events:auto}.curtain *{pointer-events:none!important}
+.stage-frame{isolation:isolate;overflow:hidden}
