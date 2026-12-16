@@ -1,0 +1,9 @@
+.DS_Store
+*.app/
+*.dmg
+*.mp4
+*.plist~
+dist/
+预览/
+art/*.png
+art/prompts.md
