@@ -1,0 +1,24 @@
+.manualLink{font:600 16px var(--song);letter-spacing:.12em;margin-top:22px;padding:9px 14px;border-bottom:1px solid #59362c80}
+.helm .cGraph svg{width:min(100cqw,188cqh);max-height:100%;font-family:var(--song)}
+.helm .cStory p{font-size:clamp(14px,1.86vh,19px);min-height:1.7em}
+.cargo,.rCount,.testRow,.moveStrip{display:flex;align-items:center;justify-content:space-between}
+.cargo{margin-top:2vh;padding:1.2vh 2vw;background:#092e31b8;border:1px solid #91bdab73;border-radius:5px;font-size:clamp(13px,1.19vw,20px)}
+.cargo b{color:#ffdc90;font-size:1.22em}
+.helm .cLegend span:nth-child(2){color:#9ad3ca}
+.helm .cPanel{font-variant-numeric:tabular-nums}
+.rCount{justify-content:flex-start;gap:8px;color:#79532a}
+.rCount b{color:#143e40;font:600 clamp(30px,4.4vh,52px)/1.2 Georgia}
+.rCount span{margin-left:auto;font-size:13px}
+.graphBox,.testRow{border-bottom:1px solid #61390f30;padding-bottom:1vh}
+.graphBox .sensorHead b:last-child{color:#ac4426;font-size:20px}
+.learnCurve{width:100%;height:clamp(58px,10vh,108px)}
+.testRow>div:last-child{text-align:right}
+.testRow b{font-size:clamp(16px,2.3vh,26px)}
+.rExplain button{color:#a63b24;font-weight:600}
+.moveStrip{justify-content:flex-start;border-top:1px solid #ebd9aa50;color:#f7ebc9;gap:2vw;font-size:14px}
+.moveStrip>div{width:32%;border-left:2px solid #94bbad77;padding:0 1.4vw}
+.moveStrip>div:last-child{border-color:#f0c165}
+.moveStrip small{color:#b8dbcd}
+.moveStrip b{font-size:clamp(14px,1.22vw,21px)}
+.moveStrip em{float:right;font:700 19px Georgia;color:#ffcd7e}
+@media(max-height:740px){.helm .cPanel{padding:13px 16px}.learnCurve{height:55px}.rExplain small,.graphBox small{font-size:12px}.cargo{margin-top:5px}.helm .cStory h2{font-size:24px}}

@@ -1,0 +1,56 @@
+.onLake #wind,.lake [hidden]{display:none!important}
+.lake{position:relative;overflow:hidden;color:#fff2cf;touch-action:none;background:#143e3b;font:700 17px var(--song);--edge:clamp(13px,2vw,36px);--brass:#f2cc83;--dark:#0a1c1dec}
+.lake>div,.lake>button,.lake:after{position:absolute;pointer-events:none}
+.lake:after{content:"";inset:0;box-shadow:inset 0 0 80px #071d2488;background:linear-gradient(#061d22a8,transparent 22%,transparent 73%,#07181abe);z-index:1}
+.lake>div,.lake>button{z-index:2}
+.lake button,.lake #lMap{pointer-events:auto;touch-action:none}
+#water{width:100%;height:100%;cursor:crosshair;touch-action:none}
+.lStatus,.lRight{top:var(--edge);display:flex;gap:13px}
+.lStatus{left:var(--edge);align-items:center;text-shadow:0 2px 4px #0b0e0b;background:linear-gradient(90deg,#081c21d9,#091a20a3 75%,transparent);border-radius:52px 0 0 52px;padding-right:38px}
+.profile{border-radius:50%;width:78px;height:78px;background:var(--lake-hero) 0 0/300% 200%,radial-gradient(#ffd68d,#984e27);border:2px solid var(--brass);box-shadow:0 0 0 3px #182626}
+.lStatus b{font-size:21px;letter-spacing:3px}.lStatus span{float:right;font:600 14px/24px Georgia}
+.lStatus small{color:#ffdfa0;font:600 14px system-ui}
+.lTrack{width:clamp(130px,14vw,242px);height:11px;background:#281f1a;border:1px solid #ebc784;margin:5px 0;transform:skewX(-23deg)}
+.lTrack i{display:block;height:100%;background:linear-gradient(0deg,#bd3719,#ff814f);transition:width .15s}
+.lRight{right:var(--edge);align-items:flex-start}
+.lRight button,.lAlly,.lDock{border:1px solid var(--brass);background:var(--dark);box-shadow:0 3px 10px #07182150}
+.lRight button:last-child{display:block;position:relative;border-radius:7px;overflow:hidden}
+.lRight span{position:absolute;bottom:0;right:0;font:600 13px system-ui;padding:3px 7px;background:var(--dark)}
+#lMini{display:block;width:clamp(142px,14vw,230px)}
+#lTask,#lNotice,#lHint,.lDock{left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;text-shadow:0 2px 4px #071619,0 0 10px #071619}
+#lTask{top:var(--edge);font-size:clamp(18px,1.55vw,28px);padding:10px 42px;letter-spacing:2px;background:linear-gradient(90deg,transparent,#0a1d20b8 18% 82%,transparent);border-block:1px solid;border-image:linear-gradient(90deg,transparent,#f8d08e,transparent) 1}
+#lNotice{top:13%;font-size:clamp(19px,2vw,34px);color:#ffe09e}
+#lChain{left:4vw;top:36%;font:italic 900 clamp(25px,3.4vw,64px) var(--song);color:#ffe4a6;text-shadow:2px 3px #862d13,0 3px 8px #141d1a}
+#lHint{bottom:6%;background:linear-gradient(90deg,transparent,#08191abf 12% 88%,transparent);padding:8px 26px;font-size:clamp(16px,1.4vw,24px)}
+.lDock{bottom:21%;background:#a0321c;padding:12px 19px;border-radius:8px}
+.lAlly{top:calc(var(--edge) + 96px);left:calc(var(--edge) + 12px);border-radius:28px;padding:8px 15px;color:#abfbdf}
+.lSkill{bottom:4%;right:3%;display:flex;align-items:flex-end;gap:clamp(11px,1.4vw,23px)}
+.lSkill button{position:relative;width:clamp(70px,6.25vw,105px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 75%,#205450,#071820 85%);border:2px solid var(--brass);box-shadow:0 0 0 4px #0a1d20c7,inset 0 0 0 4px #172524,inset 0 0 0 5px #efd09855;flex-direction:column;gap:1px;font-size:clamp(14px,1.2vw,21px)}
+.lSkill svg{width:42%;fill:none;stroke:#ffe1a0;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.lSkill kbd{position:absolute;left:-5px;top:-5px;color:#251c11;background:#ffe3aa;border:2px solid #1a281e;border-radius:50%;width:26px;height:26px;font:bold 16px/22px Georgia}
+.lSkill em{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;font:700 23px Georgia}
+.lSkill .cool em{background:#071214c2}
+.lSkill .lit{background:radial-gradient(#b8461f,#701709);box-shadow:0 0 0 4px #331508bb,0 0 22px #ffba39,inset 0 0 0 4px #f3723d52}
+.lSkill .locked{opacity:.55}
+#lStick{display:none;border-radius:50%;width:110px;height:110px;transform:translate(-50%,-50%);border:2px solid #fff3c991;background:#0a151433}
+#lStick i{display:block;margin:32px;width:42px;height:42px;border-radius:50%;background:#ffefbeaa}
+#lMap{inset:0;display:grid;place-items:center;background:#051518c9;backdrop-filter:blur(6px)}
+#lMap>div{width:min(95vw,116vh);background:var(--dark);border:1px solid var(--brass);text-align:center;padding:8px 13px 12px;border-radius:8px}
+#lMap header{background:none;color:var(--brass);justify-content:space-between;letter-spacing:4px;padding:0 0 8px}
+#lMap button{background:none;color:var(--brass)}
+#lMap canvas{width:100%;cursor:crosshair;display:block;margin-bottom:9px}
+@media(max-width:1250px){#lHint{bottom:7%;left:4%;transform:none}}
+@media(max-width:810px),(max-height:540px){
+ .profile{width:48px;height:48px}.lStatus{gap:7px;padding-right:9px}.lStatus b{font-size:15px}.lStatus span{font-size:11px;line-height:15px}
+ .lStatus small{font-size:11px}.lTrack{width:105px;height:7px;margin:3px 0}
+ #lMini{width:104px}.lRight{gap:5px}.lRight .circle{width:33px;height:33px}.lRight span{font-size:10px}
+ .lAlly{top:75px;left:13px;font-size:13px;padding:6px 10px}
+ #lTask{font-size:15px;padding:6px 16px;letter-spacing:0}#lNotice{font-size:16px;top:22%}
+ .lSkill button{width:58px;font-size:12px}.lSkill kbd{width:19px;height:19px;font-size:12px;line-height:15px}
+ #lHint{font-size:13px;padding:4px}#lMap>div{font-size:12px;width:min(95vw,102vh)}
+}
+@media(max-width:660px){
+ #lTask{top:14%}#lNotice{top:21%}
+ .lSkill{bottom:5%;right:5%}#lHint{bottom:16%;left:50%;transform:translateX(-50%)}.lDock{bottom:25%}
+}
+.lakeKey{margin-bottom:6px;background:#13403e}
