@@ -159,7 +159,7 @@ function showModal(type,i=0){
  case 'foe':head=enemyName();content=line(...tactics[g.stage])+(conditionText()?line('旅途影响',conditionText()):'')+line('意图',acts[b.ai.act]+' · '+intent())+line('抽到的牌',b.ai.hand.map(a=>acts[a]).join('、'))+line('地形',terrain())+line('对峙',relation())+'<p>索契造成生命损失时，可能夺走卡牌、装备或现银。敌人已学习 '+brain.n+' 回合。</p>';break
  }
  scene.inert=true;$('bar').inert=true;veil.hidden=false;veil.innerHTML='<article class="modal '+(type==='townChart'?'chartPaper':['atlas','bag','prepare'].includes(type)?'large':'')+'"><header>'+title(head)+circle('close','close','关闭')+'</header>'+content+'</article>'
- if(type==='townChart')veil.querySelectorAll('.scape').forEach((el,i)=>el.style.setProperty('--scene','url('+shoreImages[i]+')'))
+ if(type==='townChart')veil.querySelectorAll('.scape').forEach((el,i)=>el.style.setProperty('--scene','url('+shoreImages[i].replace('.webp','-preview.jpg')+')'))
 }
 function relation(){return '好感 '+g.trust+' · '+(g.trust>=2?'同行':g.trust<0?'敌对':'观望')}
 function closeModal(){scene.inert=false;$('bar').inert=false;veil.hidden=true;modal='';veil.innerHTML=''}

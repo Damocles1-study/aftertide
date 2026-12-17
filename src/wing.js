@@ -1,5 +1,6 @@
 // One shared policy for the visible companion and its practice flights.
-// Observations are three noisy rings of eight light sensors plus a latch.
+// Encode the two estimated image peaks as noisy bearings plus a carry bit.
+// The unused third bank remains for compatibility with older pilot weights.
 // No destination, position, path, level number or expert action enters policy().
 const Wing=(()=>{
  const K=8,I=26,H=24,T=44,dt=.24,dirs=Array.from({length:K},(_,i)=>[Math.cos(i*Math.PI/4),Math.sin(i*Math.PI/4)])
@@ -24,7 +25,7 @@ const Wing=(()=>{
   f.seed=r.seed
   return f
  }
- function sense(f){
+ function sense(f,view){
   const x=Array(I).fill(0)
   function signal(o,off,range){
    const d=dist(f,o)-(o.r||0)
@@ -34,8 +35,8 @@ const Wing=(()=>{
    x[off+j]=Math.max(x[off+j],p*(1-a+j))
    x[off+k]=Math.max(x[off+k],p*(a-j))
   }
-  signal(f.target,0,450);signal(f.home,8,450)
-  for(const rock of f.rocks)signal(rock,16,135)
+  signal(view[0],0,450);signal(view[1],8,450)
+  for(let i=2;i<view.length;i++)signal(view[i],16,135)
   x[24]=+f.carry;x[25]=1
   return x
  }
@@ -58,9 +59,9 @@ const Wing=(()=>{
   for(let a=0;a<K;a++)p[a]/=sum
   return {x,h,p}
  }
- function move(m,f,log,greedy=false){
+ function move(m,f,log,greedy=false,view){
   if(f.done)return
-  const rec=policy(m,sense(f)),p=rec.p
+  const rec=policy(m,sense(f,view)),p=rec.p
   let a=0
   if(greedy)a=p.indexOf(Math.max(...p))
   else{let u=rand(f);while(a<K-1&&(u-=p[a])>0)a++}
@@ -127,25 +128,34 @@ const Wing=(()=>{
   r.n++
   return boat[k]-initial
  }
- function practice(m,n){
+ function see(m,f,amber,render,train){
+  const eye=m.eye,frame=render((f.seed^0xb131cbee)>>>0,f,amber)
+  const top=Retina.scan(eye,frame.data)
+  if(train)Retina.learn(eye,frame.data,top,frame.touch)
+  return Retina.sight(top,frame.origin,amber)
+ }
+ function practice(m,n,render,observer=see){
   for(let i=0;i<n;i++){
    const f=flight((m.origin+Math.imul(m.n+1,747796405))>>>0),log=[]
    // Both radio channels sample the same distribution of local scenes.
    const r=m.radio,choice=r&&tune(r,rand(r),rand(r))
-   while(!f.done)move(m,f,log)
+   const view=observer(m,f,!!choice?.amber,render,true)
+   while(!f.done)move(m,f,log,false,view)
    if(choice&&f.got)deliver(r,choice,{hp:100*choice.h,energy:100*choice.e},100)
    learn(m,log)
   }
  }
- function exam(m,n=100,base=0x8c433900){
-  let picked=0,returned=0,hits=0
+ function exam(m,n=100,base=0x8c433900,render,observer=see){
+  let picked=0,returned=0,hits=0,found=0,dock=0
   for(let i=0;i<n;i++){
    const f=flight((base+Math.imul(i,914579))>>>0)
-   while(!f.done)move(m,f,null,true)
+   const view=observer(m,f,i%2===1,render,false)
+   if(view){found+=+(dist(view[0],f.target)<52);dock+=+(dist(view[1],f.home)<56)}
+   while(!f.done)move(m,f,null,true,view)
    picked+=+f.carry;returned+=+f.got;hits+=+!!f.hit
   }
-  return {picked,returned,hits}
+  return {picked,returned,hits,found,dock}
  }
- return {create,flight,move,learn,practice,exam,dist,dt,unlock,chance,tune,deliver}
+ return {create,flight,see,move,learn,practice,exam,dist,dt,unlock,chance,tune,deliver}
 })()
 if(typeof module!=='undefined')module.exports=Wing

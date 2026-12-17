@@ -50,7 +50,7 @@ article{position:relative}
 .market{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:12px}
 .market .choice{padding:7px 12px;margin:6px 0}.market b{font-size:16px}
 .tag{display:inline-flex;align-items:center;gap:3px;color:#914024;font:500 13px -apple-system,sans-serif;background:#b94a2014;padding:4px 8px;border-radius:6px;white-space:nowrap}
-#veil{position:fixed;inset:0;background:#21180e66;backdrop-filter:blur(7px);z-index:5;display:grid;place-items:center;padding:3vh 4vw}#veil[hidden]{display:none}
+#veil{position:fixed;inset:0;background:#16191ac2;z-index:5;display:grid;place-items:center;padding:3vh 4vw}#veil[hidden]{display:none}
 .modal{background:var(--paper);padding:0 28px 28px;border-radius:21px;width:min(92vw,550px);box-shadow:0 22px 80px #2b1d1040;max-height:92vh;overflow:auto;animation:pop .2s ease-out}
 @keyframes pop{from{transform:translateY(10px);opacity:0}}
 .modal.large{width:min(92vw,760px)}

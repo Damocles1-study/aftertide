@@ -23,7 +23,7 @@ function lakePainter(canvas,s){
  let w,h,zoom,x,y,shake=0,flash=0,rings=[],spark=[],labels=[],trails=[],wake=0
  const cx=a=>clamp(a.x-w/2,0,W-w),cy=a=>clamp(a.y-h*.56,0,H-h)
  function resize(){
-  const z=Math.min(devicePixelRatio||1,1800/innerWidth,1200/innerHeight,1.5)
+  const z=Math.min(devicePixelRatio||1,1536/innerWidth,1024/innerHeight,1.5)
   canvas.width=Math.round(innerWidth*z);canvas.height=Math.round(innerHeight*z)
   zoom=Math.max(canvas.height/790,canvas.width/1680)
   if(innerHeight>innerWidth)zoom=canvas.width/790
@@ -317,5 +317,10 @@ function lakePainter(canvas,s){
   }
  }
  resize()
- return {resize,paint,map,fx,hero:'url('+idle.src+')',world:(u,v)=>({x:x+u*w/innerWidth,y:y+v*h/innerHeight})}
+ function dispose(){
+  for(const b of shades.values())b.width=0
+  shades.clear()
+  for(const image of [bg,idle,pose,run])image.removeAttribute('src')
+ }
+ return {resize,paint,map,fx,dispose,hero:'url('+idle.src+')',world:(u,v)=>({x:x+u*w/innerWidth,y:y+v*h/innerHeight})}
 }

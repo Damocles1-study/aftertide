@@ -55,7 +55,7 @@ function townStart(){
  const held=new Set()
  const labels=[[288,511],[301,269],[1302,269],[1333,510],[800,216],[811,737]]
  function resize(){
-  backdrop=null;W=canvas.clientWidth;H=canvas.clientHeight;scale=Math.min(2,devicePixelRatio||1,1800/W,1200/H)
+  backdrop=null;W=canvas.clientWidth;H=canvas.clientHeight;scale=Math.min(2,devicePixelRatio||1,1536/W,1024/H)
   canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale)
   z=Math.min(W/1250,H/780)
   ox=(W-1600*z)/2;oy=(H-900*z)/2
@@ -101,6 +101,7 @@ function townStart(){
   if(k==='leaveTown'||k==='lakeTown'){
    stoppage();cancelAnimationFrame(frameId);window.removeEventListener('resize',resize)
    canvas.width=0;if(backdrop)backdrop.width=0
+   for(const image of [bg,people,run])image.removeAttribute('src')
    harbour=null;document.body.classList.remove('inTown');closeModal();if(k==='lakeTown')startLake(true);else{draw();syncMusic()}return
   }
   if(k==='pauseTown')return pause()

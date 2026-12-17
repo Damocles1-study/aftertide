@@ -18,7 +18,7 @@ function riverPainter(canvas,s){
  function resize(){
   const ratio=innerWidth/innerHeight
   W=clamp(675*ratio,820,1680);H=W/ratio;F=Math.min(H*.785,H*.56+159)
-  scale=Math.min(devicePixelRatio||1,2,1800/innerWidth)*innerWidth/W
+  scale=Math.min(devicePixelRatio||1,1.5,1536/innerWidth,1024/innerHeight)*innerWidth/W
   canvas.width=Math.round(scale*W);canvas.height=Math.round(scale*H)
  }
  function burst(e){
@@ -279,5 +279,8 @@ function riverPainter(canvas,s){
   if(s.dead>0||s.fade>0)rect(0,0,W,H,'rgba(22,16,13,'+(s.dead>0?.55:1-s.fade/.65)+')')
  }
  resize()
- return {resize,burst,paint}
+ return {resize,burst,paint,dispose(){
+  canvas.width=0
+  for(const image of Object.values(atlas))image.removeAttribute('src')
+ }}
 }

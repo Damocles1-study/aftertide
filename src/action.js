@@ -90,7 +90,7 @@ function startRiver(){
   clear();persist()
   if(!modal)showModal('riverPause')
  }
- function end(){persist();cancelAnimationFrame(frameId);window.removeEventListener('resize',resize);document.body.classList.remove('inRiver')}
+ function end(){persist();cancelAnimationFrame(frameId);painter.dispose();window.removeEventListener('resize',resize);document.body.classList.remove('inRiver')}
  river={s,setButton,pause,end,persist}
  window.addEventListener('resize',resize)
  syncMusic();frameId=requestAnimationFrame(frame)

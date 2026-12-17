@@ -4,6 +4,10 @@ cd "$(dirname "$0")"
 node build.js
 bundle='余潮.app/Contents'
 mkdir -p "$bundle"/{MacOS,Resources}
+# Small previews avoid decoding all four full town paintings simultaneously.
+for port in town monastery saltport lantern; do
+ sips -Z 540 -s format jpeg "art/$port.webp" --out "$bundle/Resources/$port-preview.jpg" >/dev/null
+done
 cp src/Info.plist "$bundle/Info.plist"
 
 temp=$(mktemp -d)

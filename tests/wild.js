@@ -76,6 +76,8 @@ s.ready=true;s.shades.push({x:s.p.x+200,y:s.p.y,age:0})
 W.tick(s,{x:0,y:0,pulse:true},1/60)
 assert.equal(s.shades.length,0)
 assert.equal(s.scared,1)
+// Legacy motor-only regression. The privileged observation exists only in this fixture.
+const fixture=(_,f)=>[f.target,f.home,...f.rocks]
 for(const seed of [6933,31,41]){
  const seen=new Set(Array.from({length:20000},(_,i)=>(seed+Math.imul(i+1,747796405))>>>0))
  for(const [base,n] of [[0x8c433900,200],[0x51fea732,500]])for(let i=0;i<n;i++){
@@ -85,21 +87,21 @@ for(const seed of [6933,31,41]){
  let m=Bird.create(seed)
  const tests=[]
  for(const n of [0,500,2000,5000,10000,20000]){
-  Bird.practice(m,n-m.n)
-  const before=JSON.stringify(m),result=Bird.exam(m,200)
+  Bird.practice(m,n-m.n,null,fixture)
+  const before=JSON.stringify(m),result=Bird.exam(m,200,undefined,null,fixture)
   assert.equal(before,JSON.stringify(m))
   assert.ok(result.picked>=result.returned)
   tests.push(result.returned)
   m=JSON.parse(before)
  }
- const final=Bird.exam(m,500,0x51fea732)
+ const final=Bird.exam(m,500,0x51fea732,null,fixture)
  const before=JSON.stringify(m)
  let moving=0
  for(let i=0;i<500;i++){
   const f=Bird.flight((0x51fea732+Math.imul(i,914579))>>>0)
   while(!f.done){
    f.home.x=165*Math.sin(f.t*.18);f.home.y=110*Math.sin(f.t*.27)
-   Bird.move(m,f,null,true)
+   Bird.move(m,f,null,true,fixture(m,f))
   }
   moving+=+f.got
  }
@@ -109,11 +111,11 @@ for(const seed of [6933,31,41]){
  // Unlocking after 5,000 simulated flights is a benchmark checkpoint.
  // In the game it is the player's next tide that switches on the radio.
  const supply=Bird.create(seed)
- Bird.practice(supply,5000)
+ Bird.practice(supply,5000,null,fixture)
  const r=Bird.unlock(supply)
  assert.equal(Bird.chance(r,.1,.9),.5)
  assert.equal(Bird.chance(r,.9,.1),.5)
- Bird.practice(supply,5000)
+ Bird.practice(supply,5000,null,fixture)
  const accuracy=()=>{let hit=0
   for(let h=0;h<20;h++)for(let e=0;e<20;e++)if(h!==e&&(Bird.chance(r,h/20,e/20)>.5)===(h<e))hit++
   return hit}

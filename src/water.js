@@ -1,14 +1,15 @@
 function waterArt(canvas,s){
  const {width:W,height:H,dist,clamp}=Wild
- const c=canvas.getContext('2d',{alpha:false}),bg=new Image()
- bg.src='@reach@'
+ let c=canvas.getContext('2d',{alpha:false})
+ const bg=new Image()
+ bg.src='@eyeplate@'
  const tau=Math.PI*2,cos=Math.cos,sin=Math.sin,ivory='#fff4d2',gold='#ffd487',aqua='#80fff2',ink='#0b3138'
  let t=0,w,h,z,ox,oy,scale,shake=0,parts=[],wake=[],lastWake=0
  let board
  function resize(){
   board=!!s.delta
   const vw=canvas.clientWidth,vh=canvas.clientHeight
-  const d=Math.min(1.5,devicePixelRatio,1930/vw,1260/vh)
+  const d=Math.min(1.5,devicePixelRatio,1680/vw,1080/vh)
   canvas.width=Math.round(vw*d);canvas.height=Math.round(vh*d)
   scale=board?Math.min(vw/2230,vh/1820):clamp(Math.min(vw/1310,vh/770),.77,1.45)
   w=vw/scale;h=vh/scale;z=d*scale
@@ -48,7 +49,7 @@ function waterArt(canvas,s){
  }
  function ship(p){
   const {x,y,a}=p
-  if(s.tow){
+  if(p===s.p&&s.tow){
    const v=s.tow
    path([x,y,(x+v.x)*.5,(y+v.y)*.5+8,v.x,v.y],null,'#503323',5)
    path([x,y,(x+v.x)*.5,(y+v.y)*.5+8,v.x,v.y],null,gold,2)
@@ -181,6 +182,7 @@ function waterArt(canvas,s){
   for(let j=0;j<5;j++){
    path([x-23,y-72+10*j,x+18+j*2,y-79+11*j,x+21+j*2,y-68+11*j,x-23,y-61+10*j],j%2?'#469193':'#87d5c1',ink)
   }
+  if(o.freight)return text(x,y-100,o.freight,gold)
   text(x,y-103,'商船  '+o.hp,ivory)
   path([x-42,y-89,x+42,y-89],null,ink,6);path([x-42,y-89,x-42+o.hp*.84,y-89],null,aqua,4)
  }
@@ -354,14 +356,8 @@ function waterArt(canvas,s){
   }
   if(b&&!b.carry&&!b.done){
    for(const o of b.other?[b.target,b.other]:[b.target]){
-    const chosen=o===b.target,amber=chosen?b.amber:!b.amber,color=amber?'#ffb248':aqua
-    glow(o.x,o.y,chosen?40:30,color+(chosen?'f0':'9c'))
-    oval(o.x,o.y,8,11,ivory,color,2)
-    oval(o.x,o.y+7,18+4*sin(t*4),8,null,color)
-    if(b.other){
-     if(chosen)arc(o.x,o.y,27,t*4,t*4+4.7,color,3)
-     text(o.x,o.y-42,amber?'修船':'潮力',color,15)
-    }
+    const amber=o===b.target?b.amber:!b.amber
+    lamp(o,amber)
    }
   }
   lastWake+=dt
@@ -381,6 +377,11 @@ function waterArt(canvas,s){
     glow(2048+68*cos(a),1220+55*sin(a),52,'#ffcf67cc')
     oval(2048+68*cos(a),1220+55*sin(a),10,10,ivory,gold,3)
    }
+  }
+  if(s.freight&&s.freight.index<5){
+   const f=s.freight,q=f.legs[f.index],a=Wild.ports[q.a],b=Wild.ports[q.b],r=f.t/5
+   const x=a.x*(1-r)+b.x*r,y=a.y*(1-r)+b.y*r
+   if(visible(x,y))merchant({x,y,a:Math.atan2(b.y-a.y,b.x-a.x),freight:'白鹭号 · '+(q.n?Town.goods[q.k]+' × '+q.n:'调位')})
   }
   if(s.convoy)merchant(s.convoy)
   for(const o of s.shades)ray(o)
@@ -421,19 +422,80 @@ function waterArt(canvas,s){
    }
   }
  }
- return {resize,paint,world,fx,bg}
+ function lamp(o,amber){
+  const color=amber?'#ffb248':aqua
+  glow(o.x,o.y,45,color+'ff')
+  oval(o.x,o.y,10,13,color,ivory,2)
+  oval(o.x,o.y,5,7,ivory)
+  oval(o.x,o.y+7,20+4*sin(t*4),9,null,color,2)
+ }
+ // The live aperture samples the already rendered scene, including occlusions.
+ // Only training uses the separate randomized miniature stage.
+ const glass=document.createElement('canvas'),lens=glass.getContext('2d',{willReadFrequently:true})
+ glass.width=glass.height=Retina.size
+ const tile=document.createElement('canvas'),brush=tile.getContext('2d',{willReadFrequently:true})
+ tile.width=tile.height=384
+ function photograph(){
+  return lens.getImageData(0,0,96,96).data
+ }
+ function snapshot(o){
+  lens.fillStyle='#0b2026';lens.fillRect(0,0,96,96)
+  lens.drawImage(canvas,(o.x-ox-480)*z,(o.y-oy-480)*z,z*960,z*960,0,0,96,96)
+  return photograph()
+ }
+ function miniature(seed,f,amber){
+  const rng={seed},random=()=>Retina.rand(rng)
+  const dx=-f.target.x/2+(random()-.5)*278,dy=-f.target.y/2+(random()-.5)*278
+  const origin={x:-dx,y:-dy},extra={x:-f.target.x*.65,y:-f.target.y*.65}
+  for(let i=0;i<12;i++){
+   const a=random()*tau,r=150+random()*175
+   const q={x:r*cos(a),y:r*sin(a)}
+   if(dist(q,f.target)>140&&Math.abs(q.x+dx)<370&&Math.abs(q.y+dy)<370){Object.assign(extra,q);break}
+  }
+  const keep=c,clock=t
+  c=brush;t=random()*80
+  try{
+   c.setTransform(1,0,0,1,0,0)
+   c.fillStyle='#18525a';c.fillRect(0,0,384,384)
+   if(bg.naturalWidth)c.drawImage(bg,random()*.74*bg.width,random()*.61*bg.height,bg.width*.25,bg.height*.38,0,0,384,384)
+   c.fillStyle=['#002c3933','#21395c77','#53281724','#070d40a4','#08264195','#0b2638a4'][Math.floor(random()*6)]
+   c.fillRect(0,0,384,384)
+   c.setTransform(.4,0,0,.4,192+.4*dx,192+.4*dy)
+   for(let i=0;i<4;i++){
+    const x=random()*880-440-dx,y=random()*880-440-dy
+    if(i===0)glow(x,y,85,'#ffde8880')
+    else if(i===1)oval(x,y,97,97,'#fc1a1a2e','#ffa187',2)
+    else{glow(x,y,29,'#c4ffabbf');oval(x,y,8,8,'#e7ffce')}
+   }
+   lamp(f.target,amber);lamp(extra,!amber)
+   ship({x:f.home.x,y:f.home.y,a:random()*tau,hurt:0,ward:random()<.12?1:0})
+  }finally{c=keep;t=clock}
+  lens.drawImage(tile,0,0,96,96)
+  const data=photograph()
+  // Environment collision feedback, only invoked after the learner chooses a probe.
+  function touch(x,y){
+   const u=(x-47.5)*10-dx,v=(y-47.5)*10-dy
+   if((u-f.home.x)**2+(v-f.home.y)**2<33*33)return 1
+   if((u-f.target.x)**2+(v-f.target.y)**2<23*23)return amber?2:0
+   if((u-extra.x)**2+(v-extra.y)**2<23*23)return amber?0:2
+   return -1
+  }
+  return {origin,data,touch}
+ }
+ return {resize,paint,world,fx,bg,snapshot,miniature,glass,dispose(){glass.width=tile.width=0}}
 }
 
 // Compare identical test conditions from the first, unfiltered evaluation case.
 // A fresh simulation for each lane keeps sensor noise, wind and rocks reproducible.
-function wingMirror(canvas,m){
+function wingMirror(canvas,m,render){
  const c=canvas.getContext('2d'),cold=Wing.create(m.origin)
+ cold.eye=Retina.create(cold.origin)
  let i=0,boats=[],clock=0,travel=false
  function launch(){
   clock=0
   boats=[cold,m].map(model=>{
    const f=Wing.flight((0x8c433900+Math.imul(i,914579))>>>0)
-   return {model,f,track:[[f.x,f.y]]}
+   return {model,f,sceneSeed:f.seed,view:Wing.see(model,f,false,render,false),track:[[f.x,f.y]]}
   })
  }
  function draw(lane){
@@ -482,7 +544,8 @@ function wingMirror(canvas,m){
     const f=b.f
     while(!f.done&&f.t<Math.floor(clock*13)){
      if(travel){f.home.x=165*Math.sin(f.t*.18);f.home.y=110*Math.sin(f.t*.27)}
-     Wing.move(b.model,f,null,true);b.track.push([f.x,f.y])
+     if(travel)b.view=Wing.see(b.model,{...f,seed:b.sceneSeed},false,render,false)
+     Wing.move(b.model,f,null,true,b.view);b.track.push([f.x,f.y])
     }
    }
    draw(0);draw(1)
