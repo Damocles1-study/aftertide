@@ -72,3 +72,33 @@
 .optic9 span{color:#a1eddf;font-size:12px;margin-left:6px}
 #feed9:not([hidden]){display:block;margin-top:9px;width:min(165px,19vh);height:auto;border:1px solid #81beba66}
 @media(max-width:1060px){.optic9{top:218px;left:12px}}
+#shoal{position:absolute;right:26px;top:85px;width:205px;padding:9px 12px;color:#ffe3a9;font-size:13px}
+#shoal>div,#clams,.slate10>div{display:flex;align-items:center;justify-content:space-between}
+#inlet{color:#abeadf}
+#clams{margin:7px 0;height:auto}
+#clams button{width:31%;display:grid;gap:0;padding-bottom:3px;border:1px solid transparent;background:#021a2299;border-radius:7px;color:#eedfcb}
+#clams svg{width:50px;display:block}
+#clams .target{border-color:#ffc363;background:#98602f48}
+#clams .manual,#clams button:hover{border-color:#82fff6;background:#1f565a}
+.clock10{height:2px;background:#478080}
+.clock10 i{height:100%;width:100%;background:#f9d490;transform-origin:left}
+#pieces{margin:6px 0;color:#f6efda}
+#lastPearl{color:#a4ede6;width:100%;font-size:12px}
+#catch10{position:absolute;left:0;top:0;pointer-events:none;font-size:21px;font-weight:bold;text-shadow:0 2px 4px #031729,0 0 4px black}
+.sPanel:has(#folio){width:min(864px,94vw)}
+.book10{display:grid;grid-template-columns:1fr 268px;gap:16px;margin-top:16px;font-size:14px}
+.slate10{background:linear-gradient(140deg,#153d44,#082431);color:#ffedcb;border-radius:10px;padding:13px 19px;line-height:2}
+.slate10 strong{font-size:17px;color:#a1f7df}
+.slate10 b,#pieces b{font:18px system-ui}
+.slate10 p{font-size:14px;margin:4px 0}
+.metrics10{padding:9px 0;text-align:center}
+#trace10 svg{width:68px}
+.pages10{position:relative;overflow:auto;max-height:min(54vh,420px);background:#e9dec6;border-radius:9px}
+.pages10 button{display:grid;grid-template-columns:1fr .75fr 1.2fr 1fr;width:100%;height:42px;border-bottom:1px solid #70523024;font-size:13px;gap:0}
+.pages10 button.sel{background:#923c29;color:#fff9e0}
+.pages10 button:not(.sel):hover{background:#dac9aa}
+@media(max-width:1060px){#shoal{top:72px;right:12px;transform:scale(.9);transform-origin:top right}}
+.lex10{color:#145851;text-align:center;margin:0 0 8px}
+#trace10 strong{max-width:58%;line-height:1.4;text-align:center}
+.knob10{padding:5px 10px;background:#295459;color:#ffe0a7;border:1px solid #e5bd79;border-radius:6px}
+.knob10:hover{background:#48645a}

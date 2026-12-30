@@ -17,6 +17,11 @@ clang -fobjc-arc -framework Cocoa src/icon.m -o "$temp/icon"
 "$temp/icon" "$temp/Tide.iconset"
 iconutil -c icns "$temp/Tide.iconset" -o "$bundle/Resources/Tide.icns"
 clang -arch arm64 -mmacosx-version-min=13 -Os -fobjc-arc -framework Cocoa -framework WebKit src/main.m -o "$bundle/MacOS/Aftertide"
+# Finder can attach metadata to a newly generated bundle in iCloud Documents.
+# Remove only Finder metadata from this build product before local signing.
+if xattr -p com.apple.FinderInfo 余潮.app >/dev/null 2>&1; then
+  xattr -d com.apple.FinderInfo 余潮.app
+fi
 codesign --force --sign - 余潮.app
 codesign --verify --strict 余潮.app
 node -e "const fs=require('fs');function size(p){return fs.readdirSync(p,{withFileTypes:true}).reduce((sum,f)=>sum+(f.isDirectory()?size(p+'/'+f.name):fs.lstatSync(p+'/'+f.name).size),0)}const app=size('余潮.app'),project=size('.');console.log({app,project});if(app>800000000||project>950000000)throw Error('超出项目存储预算')"

@@ -23,7 +23,7 @@
     NSRect area = NSScreen.mainScreen.visibleFrame;
     NSRect frame = NSMakeRect(0,0,MIN(1380,area.size.width*.92),MIN(840,area.size.height*.89));
     self.window = [[NSWindow alloc] initWithContentRect:frame styleMask:NSWindowStyleMaskTitled|NSWindowStyleMaskClosable|NSWindowStyleMaskMiniaturizable|NSWindowStyleMaskResizable backing:NSBackingStoreBuffered defer:NO];
-    self.window.title = @"余潮  ·  白鹭开眼";
+    self.window.title = @"余潮  ·  鹭书";
     self.window.releasedWhenClosed = NO;
     self.window.contentMinSize = NSMakeSize(900,640);
     self.window.backgroundColor = [NSColor colorWithRed:.97 green:.92 blue:.83 alpha:1];
@@ -74,8 +74,8 @@
 - (void)tour:(NSUInteger)i {
     NSArray *steps=@[
         @"window.addEventListener('error',e=>window.tourError=e.message+' '+e.lineno);opts.sound=false;act('chart');const box=document.querySelector('.waterways').getBoundingClientRect();if(box.width<320||box.height<150)throw Error('Chart bounds');chartState().net.samples",
-        @"portSave.sea.expedition=Wild.create(2);act('sail');act('s_eye');act('s_manifest');$('compare9').click();$('launch9').click();window.initialFlights=sail.m.n",
-        @"if(!sail.s.freight||sail.m.eye.frames<10||sail.m.n-initialFlights<10)throw Error('Flight training inactive '+JSON.stringify([!!sail.s.freight,sail.s.t,sail.m.eye.frames,sail.mode,sail.s.ready,window.tourError,document.hidden]));act('s_wing');act('s_radio');if(!$('testHP'))throw Error('Gauges missing');act('s_wing');act('s_mirror');act('s_drift');sail.m.n",
+        @"const legacy=()=>JSON.stringify([portSave.store,portSave.sea.beacon,portSave.sea.marks,portSave.sea.reach]);const original=legacy(),oldTrip=portSave.sea.expedition&&JSON.stringify(portSave.sea.expedition),oldWeights=portSave.sea.wing&&JSON.stringify(portSave.sea.wing.w);act('sail');if(original!==legacy()||oldTrip&&oldTrip!==JSON.stringify(sail.s)||oldWeights&&oldWeights!==JSON.stringify(sail.m.w))throw Error('Migration mismatch');act('s_chart');portSave.sea.expedition=Wild.create(2);act('sail');act('s_eye');act('s_manifest');$('compare9').click();$('launch9').click();window.initialFlights=sail.m.n",
+        @"if(!sail.s.freight||sail.m.eye.frames<10||sail.m.n-initialFlights<10)throw Error('Flight training inactive '+JSON.stringify([!!sail.s.freight,sail.s.t,sail.m.eye.frames,sail.mode,sail.s.ready,window.tourError,document.hidden]));act('s_journal');$('decode10').click();act('s_back');act('s_wing');act('s_radio');if(!$('testHP'))throw Error('Gauges missing');act('s_wing');act('s_mirror');act('s_drift');sail.m.n",
         @"act('s_back');sail.s.n=5;Wild.stage(sail.s);sail.s.ready=true;Delta.use(sail.s.delta,Delta.cells[6]);Delta.use(sail.s.delta,Delta.cells[1]);sail.s.delta.boats.length",
         @"if(sail.s.delta.boats.length!==3)throw Error('Shipping inactive');act('s_map');$('revealCut').click();if(!$('cutReport').textContent.includes('封锁成功'))throw Error('Separator mismatch');act('s_back');act('s_pause');act('s_chart');act('helm');act('h_train');helm.m.episodes",
         @"act('h_stop');act('h_run');helm.test.ports",

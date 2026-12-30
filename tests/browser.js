@@ -3,7 +3,7 @@ const assert=require('node:assert/strict')
 let exceptions=0
 const dir=fs.mkdtempSync('/tmp/tide-')
 const sleep=n=>new Promise(r=>setTimeout(r,n))
-const chrome=spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',['--headless=new','--no-first-run','--disable-background-networking','--disable-extensions','--user-data-dir='+dir,'--remote-debugging-port=0','about:blank'])
+const chrome=spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',['--headless=new','--disable-gpu','--disable-software-rasterizer','--disable-component-update','--disable-default-apps','--disable-sync','--disable-features=OptimizationGuideModelDownloading,MediaRouter,Translate','--renderer-process-limit=1','--disk-cache-size=4194304','--disable-breakpad','--js-flags=--max-old-space-size=128','--no-first-run','--disable-background-networking','--disable-extensions','--user-data-dir='+dir,'--remote-debugging-port=0','about:blank'],{stdio:'ignore'})
 let seq=1,queue={},ws
 async function call(method,params={}){return new Promise(res=>{const id=seq++;queue[id]=res;ws.send(JSON.stringify({method,id,params}))})}
 async function ev(expression){let v=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(v.result.exceptionDetails)throw Error(JSON.stringify(v.result.exceptionDetails));return v.result.result.value}
@@ -17,11 +17,12 @@ async function main(){
  for(let i=0;!fs.existsSync(dir+'/DevToolsActivePort')&&i<100;i++)await sleep(100)
  const port=fs.readFileSync(dir+'/DevToolsActivePort','utf8').split('\n')[0]
  let url=(await (await fetch('http://127.0.0.1:'+port+'/json')).json()).find(t=>t.type==='page').webSocketDebuggerUrl
- ws=new WebSocket(url);ws.onmessage=e=>{let v=JSON.parse(e.data);if(v.method==='Runtime.exceptionThrown')exceptions++;if(v.method==='Runtime.exceptionThrown')console.log('EXCEPTION',v.params.exceptionDetails.exception?.description);if(queue[v.id])queue[v.id](v)}
+ ws=new WebSocket(url);ws.onmessage=e=>{let v=JSON.parse(e.data);if(v.method==='Runtime.exceptionThrown')exceptions++;if(v.method==='Runtime.exceptionThrown')console.log('EXCEPTION',v.params.exceptionDetails.exception?.description);if(queue[v.id]){const resolve=queue[v.id];delete queue[v.id];resolve(v)}}
  await new Promise(r=>ws.onopen=r)
  await call('Runtime.enable');await call('Page.navigate',{url:pathToFileURL(process.cwd()+'/余潮.app/Contents/Resources/game.html').href});await sleep(550)
  await snap('home');await snap('mobile',390,844)
  const click=k=>ev('document.querySelector(\'[data-a="'+k+'"]\').click()')
+ if(process.argv.includes("--book")){await require("./book-ui")({ev,call,snap,sleep,click});assert.equal(exceptions,0);return}
  if(process.argv.includes("--eye")){await require("./eyes")({ev,call,snap,sleep,click});assert.equal(exceptions,0);return}
  if(process.argv.includes("--sail")||process.argv.includes("--cruise")){await require("./sail-ui")({ev,call,snap,sleep,click});assert.equal(exceptions,0);return}
  if(process.argv.includes("--helm")){await require("./helm-ui")({ev,call,snap,sleep,click});assert.equal(exceptions,0);return}

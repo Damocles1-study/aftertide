@@ -3,7 +3,7 @@ function manifest(root,s,panel,launch){
  const m=Trade.snapshot(root),f=s.freight
  const memory=root.sea.tradeStudy
  const learner=memory&&JSON.stringify(memory.input)===JSON.stringify(m)?memory:
-  Trade.learner(m,(s.round*731+6202)>>>0,root.sea.tradeMemory)
+  Trade.learner(m,(s.round*731+6202+(root.sea.world||0))>>>0,root.sea.tradeMemory)
  const proof=f?null:Trade.exact(m)
  const label=(q)=>q.skipped?'改价停运':q.n?Town.goods[q.k]+' × '+q.n:'空驶'
  const title=(i)=>Sea.ports[i].name

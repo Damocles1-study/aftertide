@@ -32,8 +32,8 @@ const gates=[[4,8],[3],[1,3]]
  for(let i=0;i<60*15;i++)D.step(d,{x:0,y:0},1/60,()=>{})
  assert.equal(d.boats.length,0)
 }
-function expedition(){
- let s=W.create(),visited=[],seals=0,tow=false,escort=false
+function expedition(seed=0){
+ let s=W.create(1,seed),visited=[],seals=0,tow=false,escort=false
  function emit(k,o,v){
   if(k==='port')visited.push(v)
   if(k==='seal')seals++
@@ -63,7 +63,8 @@ function expedition(){
  assert.deepEqual(visited,[0,1,2,3,4,5]);assert.ok(s.done&&tow&&escort);assert.equal(seals,2)
  console.log('Six stops, nine ships, escort, tow, three deposits, reload',s.t,s.sinks)
 }
-expedition()
+for(const seed of [0,1,2,3,4,6933,38191,123456789,4294967295])expedition(seed)
+assert.notDeepEqual(W.create(1,1).eddies,W.create(1,2).eddies)
 const s=W.create()
 W.tick(s,{x:1,y:0},1/60);assert.equal(s.t,0)
 s.ready=true;s.p.hp=0

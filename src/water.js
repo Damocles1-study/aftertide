@@ -482,7 +482,7 @@ function waterArt(canvas,s){
   }
   return {origin,data,touch}
  }
- return {resize,paint,world,fx,bg,snapshot,miniature,glass,dispose(){glass.width=tile.width=0}}
+ return {screen:o=>[(o.x-ox)*scale,(o.y-oy)*scale],resize,paint,world,fx,bg,snapshot,miniature,glass,dispose(){glass.width=tile.width=0}}
 }
 
 // Compare identical test conditions from the first, unfiltered evaluation case.

@@ -14,8 +14,8 @@ const Wild=((W,D)=>{
   ['鲸落','追随灵鲲，收集三枚光鳞','把光鳞带回天衡台','scale',3,[[0,0],[0,0],[0,0]]],
   ['三路归港','修闸','护船','lock',3,[]]
  ]
- function create(round=1){
-  const s={round,n:0,t:0,age:0,ready:false,done:false,p:{x:1150,y:2000,vx:0,vy:0,a:-.45,hp:100,energy:100,dash:0,cd:0,ward:0,hurt:0},
+ function create(round=1,world=0){
+  const s={world,round,n:0,t:0,age:0,ready:false,done:false,p:{x:1150,y:2000,vx:0,vy:0,a:-.45,hp:100,energy:100,dash:0,cd:0,ward:0,hurt:0},
    count:0,lights:0,stock:0,perks:[],sinks:0,scared:0}
   stage(s);return s
  }
@@ -31,13 +31,15 @@ const Wild=((W,D)=>{
   s.items=acts[s.n][5].map(([x,y],i)=>({x,y,i,hold:0,got:false}))
   s.eddies=[[1560,2110],[870,1410],[1160,980],[1940,460],[2700,720],[3100,1160],[3370,1610],[2510,1820],[2150,1480],[1910,960]].map(([x,y],i)=>({x,y,ox:x,oy:y,i,ban:0}))
   s.loose=[[1280,1770],[880,1750],[1140,1210],[710,840],[1450,640],[2010,540],[2610,400],[2920,730],[3650,1220],[3130,1430],[3290,1920],[2770,1940],[2380,1340],[1670,1450]].map(([x,y])=>({x,y}))
-  if(s.round>1){
-   const phase=s.round*173.33+s.n
+  if(s.round>1||s.world){
+   const phase=s.round*173.33+s.n+(s.world||0)*.001
    for(const e of s.eddies){
-    e.ox+=sinSeed(phase+e.i)*160;e.oy+=sinSeed(phase+20+e.i)*174
+    const drift=s.round>1?1:.34
+    e.ox+=sinSeed(phase+e.i)*160*drift;e.oy+=sinSeed(phase+20+e.i)*174*drift
    }
    for(const o of s.items)if(s.n>0&&s.n<4){
-    const test={x:o.x+sinSeed(phase+o.i)*230,y:o.y+sinSeed(phase+o.i+11)*174}
+    const drift=s.round>1?1:.32
+    const test={x:o.x+sinSeed(phase+o.i)*230*drift,y:o.y+sinSeed(phase+o.i+11)*174*drift}
     bound(test)
     if(!rocks.some(r=>dist(test,r)<r.r+88))Object.assign(o,test)
    }

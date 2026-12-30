@@ -1,9 +1,10 @@
 let sail=null
-function startSail(){
+function startSail(seed){
  if(sail)return
  if(modal)closeModal()
  const root=portSave=Sea.init(portSave||Town.create())
- const s=root.sea.expedition??=Wild.create(),m=root.sea.wing??=Wing.create(),p=s.p
+ const world=root.sea.world??=seed??crypto.getRandomValues(new Uint32Array(1))[0]
+ const s=root.sea.expedition??=Wild.create(1,world),m=root.sea.wing??=Wing.create(world),p=s.p
  const {dist,acts,names,ports}=Wild
  const eye=m.eye??=Retina.create(m.origin)
  const radio=s.round>1?Wing.unlock(m):null
@@ -18,6 +19,7 @@ function startSail(){
  <button class="seaGlass wingButton" data-a="s_wing"><b>白鹭</b><span id="wingNow"></span><small id="wingTrack"></small></button>
  <button class="seaGlass freight9" data-a="s_manifest">商路 B <small id="shipping9"></small></button>
  <button class="seaGlass optic9" data-a="s_eye">视野 V <span id="vision9">开启</span><canvas hidden width="192" height="192" id="feed9"></canvas></button>
+ <aside id="shoal" class="seaGlass"></aside><div id="catch10" hidden></div>
  <div id="speak" role="status"></div>
  <div id="captainTips"></div>
  <div id="specials">${btn('s_lock','<kbd>E</kbd><b>修拆闸</b><small id="woodNow"></small>')}${btn('s_patch','<kbd>R</kbd><b>修船</b><small id="repairNow"></small>')}${btn('s_pulse','<kbd>Q</kbd><b>唤潮</b><small>45 潮力</small>')}${btn('s_dash','<kbd>空格</kbd><b>破浪</b><small>20 潮力</small>')}</div>
@@ -44,6 +46,7 @@ function startSail(){
  }
  const persist=()=>{save(Town.slot,root);autosave=0}
  function tell(str,sec=2.4){msg=str;until=s.t+sec}
+ const book=pearls(root,art,persist,str=>{if(s.t>=until)tell(str,1.5)})
  function clear(){keys.clear();queue={};tracking=false}
  function hide(){mirror=null;mode='';dialog.hidden=true;dialog.innerHTML='';last=0}
  function overlay(k){
@@ -53,6 +56,7 @@ function startSail(){
    dialog.hidden=false
    dialog.innerHTML='<article class="sPanel"><header><h2>'+title+'</h2>'+(closable?circle('s_back','close','继续航行'):'')+'</header>'+content+'</article>'
   }
+  if(k==='journal')return book.journal(panel)
   if(k==='manifest'){
    manifest(root,s,panel,(l,plan,kind)=>{
     if(!Trade.start(root,s,l,plan,kind))return overlay('manifest')
@@ -104,6 +108,7 @@ function startSail(){
    }
   }
   if(k==='pause')panel('泊舟',choice('s_back','继续航行','WASD 或点水面操船，空格冲刺，Q 驱散涡流并吸附货物。')+
+   choice('s_journal','鹭书 · 漂蚌试验','翻译符号，追查预测和反例')+
    choice('s_wing','白鹭 · 飞行记录','查看实飞、模拟训练和陌生水域测验')+
    choice('s_chart','四港行旅','航线调度、城镇经营、湖上战斗和视觉实验')+
    choice('s_title','返回题页','本轮位置和白鹭策略已保存在本机'))
@@ -165,7 +170,7 @@ function startSail(){
  }
  function action(k,i){
   if(k==='title'||k==='chart'){exit();return act(k==='title'?'titlePage':'chart')}
-  if(k==='new'&&s.done){exit();root.sea.expedition=Wild.create(s.round+1);save(Town.slot,root);return startSail()}
+  if(k==='new'&&s.done){exit();root.sea.expedition=Wild.create(s.round+1,world);save(Town.slot,root);return startSail()}
   if(s.choose){
    if(k==='begin'&&s.delta)s.choose=false
    else if(k==='perk'&&!s.delta)Wild.perk(s,i)
@@ -180,8 +185,9 @@ function startSail(){
    return
   }
   if(mode==='mirror'&&k==='skip')return mirror.next()
-  if(['pause','map','wing','mirror','manifest'].includes(k)||k==='radio'&&radio)return mode===k?hide():overlay(k)
+  if(['pause','map','wing','mirror','manifest','journal'].includes(k)||k==='radio'&&radio)return mode===k?hide():overlay(k)
   if(mode)return
+  if(k==='pick'||k==='shift')return book.action(k,i)
   if(k==='eye'){
    feed.hidden=!feed.hidden;$('vision9').textContent=feed.hidden?'开启':'青灯 · 橙船'
    if(!feed.hidden)observe(f||p,!!f?.choice?.amber,!!f?.carry)
@@ -304,13 +310,14 @@ function startSail(){
   if(e.altKey||e.metaKey||e.ctrlKey)return
   const k=e.code
   if(k==='Escape'){e.preventDefault();if(!e.repeat)action(mode?'back':'pause');return}
-  if(mode){if(((k==='KeyB'&&mode==='manifest')||(k==='KeyM'&&mode==='map')||(k==='KeyF'&&mode==='wing'))&&!e.repeat)hide();return}
+  if(mode){if(((k==='KeyJ'&&mode==='journal')||(k==='KeyB'&&mode==='manifest')||(k==='KeyM'&&mode==='map')||(k==='KeyF'&&mode==='wing'))&&!e.repeat)hide();return}
   if(k==='KeyC'){
    keys.add(k)
    if(feed.hidden)action('eye')
    return
   }
-  const a={KeyV:'eye',KeyB:'manifest',KeyE:'lock',Space:'dash',KeyQ:'pulse',KeyR:'patch',KeyM:'map',KeyF:'wing'}[k]
+  if(/^Digit[123]$/.test(k)){if(!e.repeat)action('pick',Number(k[5])-1);return}
+  const a={KeyJ:'journal',KeyT:'shift',KeyV:'eye',KeyB:'manifest',KeyE:'lock',Space:'dash',KeyQ:'pulse',KeyR:'patch',KeyM:'map',KeyF:'wing'}[k]
   if(a){e.preventDefault();if(!e.repeat)action(a);return}
   if(moveKeys.includes(k)){e.preventDefault();keys.add(k);way=null;s.ready=true}
  }
@@ -332,7 +339,7 @@ function startSail(){
   if(s.ready)Trade.step(root,s,1/60,msg=>{tone(666,.25);tell(msg);persist()})
   Wild.tick(s,{x,y,brake:on('ShiftLeft','ShiftRight'),...queue},1/60,event);queue={}
   if(s.ready&&!mode){
-   fly(1/60);follow(1/60)
+   book.tick();fly(1/60);follow(1/60)
    study+=.83
    if(study>=1){const n=Math.floor(study);Wing.practice(m,n,art.miniature);study-=n}
   }
@@ -363,7 +370,7 @@ function startSail(){
   if(!mode){
    lag+=dt;autosave+=dt
    while(lag>=1/60&&!mode){tick();lag-=1/60}
-   art.paint(dt,display,way);hud()
+   art.paint(dt,display,way);book.paint(dt,display);hud()
    if(autosave>3&&s.ready)persist()
   }
   frameId=requestAnimationFrame(frame)
@@ -374,7 +381,7 @@ function startSail(){
  art.bg.onload=resize
  window.addEventListener('resize',resize)
  if(radio&&!s.t)tell('双灯潮 · 橙灯修船，蓝灯补潮力。按 F 试验。',5)
- syncMusic();sortie();hud();art.paint(0,display,way)
+ persist();syncMusic();sortie();hud();art.paint(0,display,way)
  frameId=requestAnimationFrame(frame)
 }
 document.addEventListener('keyup',e=>sail?.keyup(e.code))

@@ -125,7 +125,7 @@ const Trade=(()=>{
     let tail
     if(f.optimal)tail=exact(fresh,past)
     else{
-     const l=learner(fresh,s.round*1471+f.index,root.sea.tradeMemory,past)
+     const l=learner(fresh,s.round*1471+f.index+(root.sea.world||0),root.sea.tradeMemory,past)
      for(let i=0;i<20;i++)batch(l)
      tail=l.best
     }
